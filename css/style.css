@@ -817,6 +817,31 @@ img { max-width: 100%; display: block; }
   margin-top: 0.8rem;
 }
 
+/* ---------- Rechtsseiten (Impressum/Datenschutz) ---------- */
+.legal {
+  padding: 3.5rem 0 4rem;
+  background: var(--white);
+}
+.legal-container { max-width: 760px; }
+.legal h1 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-bottom: 1.8rem;
+}
+.legal h2 {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.6rem;
+}
+.legal p, .legal li { color: var(--ink-soft); margin-bottom: 0.7rem; }
+.legal ul { padding-left: 1.2rem; margin-bottom: 0.7rem; }
+.legal a { color: var(--brand); }
+.legal .back-link {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.legal strong { color: var(--ink); }
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--ink);
