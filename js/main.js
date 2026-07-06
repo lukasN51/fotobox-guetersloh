@@ -160,11 +160,11 @@ function initAvailabilityCalendar() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Formular-Handling (Demo: kein Backend angebunden)
+  // Formular-Handling: Versand über Formspree (AJAX, ohne Seiten-Weiterleitung)
   const form = document.getElementById("anfrage-form");
   const status = document.getElementById("form-status");
   if (form && status) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       status.classList.remove("error");
 
@@ -181,9 +181,40 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // Hier später echten Versand anbinden (z. B. Formspree, eigener Server).
-      status.textContent = "Danke für deine Anfrage! Wir melden uns innerhalb von 24 Stunden. 🎉";
-      form.reset();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Wird gesendet…";
+      status.textContent = "";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        });
+
+        if (response.ok) {
+          status.textContent = "Danke für deine Anfrage! Wir melden uns innerhalb von 24 Stunden. 🎉";
+          form.reset();
+        } else {
+          let msg = "Da ist etwas schiefgelaufen. Bitte versuch es erneut oder schreib uns an info@service-ln.de.";
+          try {
+            const data = await response.json();
+            if (data && Array.isArray(data.errors) && data.errors.length) {
+              msg = data.errors.map(x => x.message).join(" ");
+            }
+          } catch (_) { /* keine JSON-Fehlerdetails */ }
+          status.textContent = msg;
+          status.classList.add("error");
+        }
+      } catch (_) {
+        status.textContent = "Verbindung fehlgeschlagen. Bitte prüfe deine Internetverbindung oder schreib uns an info@service-ln.de.";
+        status.classList.add("error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
     });
 
     form.querySelectorAll("[required]").forEach(field => {
