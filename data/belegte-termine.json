@@ -1,0 +1,17 @@
+{
+  "hinweis": "Diese Datei pflegst du von Hand: jedes Datum im Format JJJJ-MM-TT, in Anführungszeichen, durch Komma getrennt. Ein Tag in dieser Liste wird auf der Webseite orange (ausgebucht) angezeigt. Einfach mit einem Texteditor öffnen, Datum ergänzen oder löschen, speichern, Seite neu laden.",
+  "belegteTermine": [
+    "2026-07-11",
+    "2026-07-18",
+    "2026-07-25",
+    "2026-08-01",
+    "2026-08-08",
+    "2026-08-15",
+    "2026-08-22",
+    "2026-08-29",
+    "2026-09-05",
+    "2026-09-12",
+    "2026-09-19",
+    "2026-09-26"
+  ]
+}
