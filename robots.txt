@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pixelbox-gt.service-ln.de/sitemap.xml
