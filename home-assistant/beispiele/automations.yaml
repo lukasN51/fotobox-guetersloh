@@ -1,0 +1,59 @@
+# Beispiel-Automatisierungen zum Reinschnuppern
+#
+# Du musst diese Datei nicht direkt verwenden! Am einfachsten baust du die
+# Beispiele im grafischen Editor nach:
+#   Einstellungen → Automatisierungen & Szenen → Automatisierung erstellen
+#
+# Die Namen der Geräte (z. B. light.wohnzimmer) heißen bei dir anders –
+# du findest deine unter: Entwicklerwerkzeuge → Zustände.
+
+# ── Beispiel 1: Licht an bei Sonnenuntergang ─────────────────────────────
+- alias: "Licht an bei Sonnenuntergang"
+  triggers:
+    - trigger: sun
+      event: sunset
+      offset: "-00:15:00"   # 15 Minuten vor Sonnenuntergang
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.wohnzimmer
+      data:
+        brightness_pct: 60
+
+# ── Beispiel 2: Alles aus um Mitternacht ─────────────────────────────────
+- alias: "Nachts alles ausschalten"
+  triggers:
+    - trigger: time
+      at: "00:00:00"
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id: all
+
+# ── Beispiel 3: Erinnerung, wenn ein Fenster länger offen ist ───────────
+# (braucht einen Tür-/Fenstersensor, z. B. Aqara oder IKEA)
+- alias: "Fenster lange offen"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.fenster_bad
+      to: "on"
+      for: "00:15:00"   # 15 Minuten offen
+  actions:
+    - action: notify.notify   # Push-Nachricht an die Home-Assistant-App
+      data:
+        message: "Das Badfenster ist seit 15 Minuten offen! 🪟"
+
+# ── Beispiel 4: Willkommen zu Hause ──────────────────────────────────────
+# (nutzt den Standort deines Handys über die Home-Assistant-App)
+- alias: "Willkommen zu Hause"
+  triggers:
+    - trigger: state
+      entity_id: person.lukas
+      to: "home"
+  conditions:
+    - condition: sun
+      after: sunset      # nur wenn es schon dunkel ist
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.flur

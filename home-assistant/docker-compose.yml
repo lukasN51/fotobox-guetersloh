@@ -1,0 +1,28 @@
+# Home Assistant als Docker-Container – für Ugreen DH2300 / Synology / jeden Docker-Host
+#
+# Nutzung (per SSH auf dem NAS, im Ordner dieser Datei):
+#   docker compose up -d          # starten
+#   docker compose pull && docker compose up -d   # auf neue Version aktualisieren
+#   docker compose logs -f        # Logbuch ansehen
+#
+# Danach im Browser öffnen:  http://<IP-deines-NAS>:8123
+
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    # "host"-Netzwerk ist wichtig: nur so kann Home Assistant Geräte im
+    # Heimnetz automatisch finden (Sonos, Hue, Fernseher, ...).
+    network_mode: host
+    environment:
+      - TZ=Europe/Berlin
+    volumes:
+      # Links: Ordner auf dem NAS (Pfad ggf. anpassen!)
+      # Rechts: fester Pfad im Container – nicht ändern.
+      - /volume1/docker/homeassistant:/config
+      # Uhrzeit vom NAS übernehmen
+      - /etc/localtime:/etc/localtime:ro
+    # Später für einen Zigbee-USB-Stick einkommentieren (Pfad prüfen mit: ls /dev/tty*)
+    # devices:
+    #   - /dev/ttyUSB0:/dev/ttyUSB0
